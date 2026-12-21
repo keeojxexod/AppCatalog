@@ -1,0 +1,17 @@
+﻿<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="25" y="25" width="110" height="70" rx="3" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <!-- Habit streak matrix -->
+    <rect x="35" y="37" width="14" height="14" rx="2" fill="#c6ff00" stroke="#000000" stroke-width="1.5"/>
+    <rect x="53" y="37" width="14" height="14" rx="2" fill="#c6ff00" stroke="#000000" stroke-width="1.5"/>
+    <rect x="71" y="37" width="14" height="14" rx="2" fill="#c6ff00" stroke="#000000" stroke-width="1.5"/>
+    <rect x="89" y="37" width="14" height="14" rx="2" fill="#2b59ff" stroke="#000000" stroke-width="1.5"/>
+    <rect x="107" y="37" width="14" height="14" rx="2" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+
+    <rect x="35" y="57" width="14" height="14" rx="2" fill="#c6ff00" stroke="#000000" stroke-width="1.5"/>
+    <rect x="53" y="57" width="14" height="14" rx="2" fill="#c6ff00" stroke="#000000" stroke-width="1.5"/>
+    <rect x="71" y="57" width="14" height="14" rx="2" fill="#ff5a36" stroke="#000000" stroke-width="1.5"/>
+    <rect x="89" y="57" width="14" height="14" rx="2" fill="#c6ff00" stroke="#000000" stroke-width="1.5"/>
+    <rect x="107" y="57" width="14" height="14" rx="2" fill="#c6ff00" stroke="#000000" stroke-width="1.5"/>
+
+    <path d="M42 44L47 41L45 47" stroke="#000000" stroke-width="1.5"/>
+  </svg>

@@ -1,0 +1,50 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  logo?: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  class?: string;
+}
+
+const { slug, title, logo, size = 'md', class: className = '' } = Astro.props;
+
+const sizeMap = {
+  sm: 'w-7 h-7 rounded-lg',
+  md: 'w-10 h-10 rounded-xl',
+  lg: 'w-12 h-12 rounded-xl',
+  xl: 'w-16 h-16 rounded-2xl',
+};
+
+const dimensionMap = {
+  sm: 28,
+  md: 40,
+  lg: 48,
+  xl: 64,
+};
+const px = dimensionMap[size] || 40;
+
+// Use logo from frontmatter if available, otherwise fall back to /apps/${slug}/logo.svg or /logos/${slug}.svg
+const logoSrc = logo || `/apps/${slug}/logo.svg`;
+---
+
+<div
+  class={`relative inline-flex items-center justify-center overflow-hidden shrink-0 shadow-sm border border-black/10 dark:border-slate-700 bg-white dark:bg-slate-800 ${sizeMap[size]} ${className}`}
+  style={`width: ${px}px; height: ${px}px; min-width: ${px}px; min-height: ${px}px; max-width: ${px}px; max-height: ${px}px;`}
+>
+  <img
+    src={logoSrc}
+    alt={`${title} logo`}
+    class="w-full h-full object-contain p-1"
+    style="width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain;"
+    loading="lazy"
+    width={px}
+    height={px}
+    onerror={`this.style.display='none'; this.nextElementSibling.style.display='flex';`}
+  />
+  <span
+    class="hidden w-full h-full items-center justify-center font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700 uppercase text-xs"
+  >
+    {(title || slug || 'AP').slice(0, 2)}
+  </span>
+</div>

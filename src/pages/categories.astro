@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import AppLogo from '../components/AppLogo.astro';
+import { getCollection } from 'astro:content';
+import { CATEGORIES, normalizeCategoryId } from '../data/categories';
+import '../styles/global.css';
+
+const apps = await getCollection('apps');
+
+// Calculate tool counts for each of the 18 categories using normalized IDs
+const categoriesWithApps = CATEGORIES.map((cat) => {
+  const catApps = apps.filter((a) => {
+    const cats = a.data.categories && a.data.categories.length > 0
+      ? a.data.categories
+      : (a.data.category ? [a.data.category] : []);
+    return cats.some((c) => normalizeCategoryId(c) === cat.id);
+  });
+  return {
+    ...cat,
+    apps: catApps,
+    count: catApps.length,
+  };
+}).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+---
+
+<Layout title="All Categories &middot; AppCatalog">
+  <div class="max-w-6xl mx-auto space-y-8">
+    <!-- TOP NAVIGATION -->
+    <nav class="flex items-center justify-between pb-4 border-b-2 border-black dark:border-slate-700">
+      <a
+        href="/"
+        id="back-to-catalog-link"
+        class="btn-outline text-xs py-2 px-3 flex items-center gap-2"
+      >
+        <Icon name="arrow-left" class="w-3.5 h-3.5 stroke-[2.5]" />
+        <span>BACK TO CATALOG</span>
+      </a>
+
+      <span class="text-xs text-slate-600 dark:text-slate-400 font-bold uppercase tracking-wider">
+        {categoriesWithApps.length} Categories Recorded
+      </span>
+    </nav>
+
+    <!-- HEADER SECTION -->
+    <div class="space-y-3">
+      <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+        <span class="sq-bullet sq-lime"></span>
+        <span>Directory Index</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-black dark:text-white uppercase leading-[1.05]">
+        EXPLORE BY CATEGORY: <br />
+        <span class="highlight-lime mt-1.5 inline-block">STRUCTURED DOMAINS</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 max-w-2xl leading-relaxed font-normal">
+        Select a category below to filter all matching tools with full specification sheets, local-first protocols, and platform availability.
+      </p>
+    </div>
+
+    <!-- SECTION DIVIDER -->
+    <div class="section-divider">
+      <span class="sq-bullet sq-blue"></span>
+      <h2 class="font-black text-xs sm:text-sm uppercase tracking-wider text-black dark:text-white">
+        01 &mdash; ALL 18 DOMAINS
+      </h2>
+      <div class="section-divider-line"></div>
+    </div>
+
+    <!-- CATEGORIES GRID (18 categories with illustrations) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {categoriesWithApps.map((cat) => (
+        <a
+          href={`/?category=${cat.id}`}
+          class="card-interactive p-5 flex flex-col justify-between group cursor-pointer text-inherit overflow-hidden"
+        >
+          <div>
+            <!-- Category Illustration Image (Requirement 5) -->
+            <div class="w-full h-28 mb-4 border-2 border-black dark:border-slate-400 rounded-[2px] overflow-hidden bg-transparent dark:bg-slate-800/60 shadow-[2px_2px_0px_#000000]">
+              <img
+                src={cat.image}
+                alt={`${cat.label} category illustration`}
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- Header: Title & Count -->
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="font-black text-base sm:text-lg text-black dark:text-white uppercase group-hover:text-[#2b59ff] dark:group-hover:text-[#c6ff00] transition-colors">
+                {cat.label}
+              </h2>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-[2px] bg-[#f4f3ec] dark:bg-slate-800 border-2 border-black dark:border-slate-300 text-black dark:text-white">
+                [{cat.count} {cat.count === 1 ? 'tool' : 'tools'}]
+              </span>
+            </div>
+
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed mb-4 font-normal">
+              {cat.description}
+            </p>
+
+            <!-- Sample Tool Logos Preview -->
+            {cat.apps.length > 0 && (
+              <div class="pt-3 border-t-2 border-black/15 dark:border-slate-700 mb-4">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500 block mb-2">
+                  Featured in this category:
+                </span>
+                <div class="flex items-center gap-2">
+                  {cat.apps.slice(0, 5).map((app) => (
+                    <div title={app.data.title}>
+                      <AppLogo slug={app.slug} title={app.data.title} logo={app.data.logo} size="sm" />
+                    </div>
+                  ))}
+                  {cat.apps.length > 5 && (
+                    <span class="text-[11px] font-bold text-slate-500 pl-1">
+                      +{cat.apps.length - 5}
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <!-- Bottom Action Button Affordance -->
+          <div class="pt-3 border-t-2 border-black/15 dark:border-slate-700 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase px-2.5 py-1 rounded-[2px] bg-slate-100 dark:bg-slate-800 text-black dark:text-white border-2 border-black dark:border-slate-400 group-hover:bg-[#c6ff00] group-hover:text-black group-hover:border-black transition-colors">
+              Filter Catalog
+            </span>
+            <Icon name="arrow-right" class="w-4 h-4 stroke-[2.5] text-black dark:text-white group-hover:text-[#c6ff00] transition-colors" />
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>
