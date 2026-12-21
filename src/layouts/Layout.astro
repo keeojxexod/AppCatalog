@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import FilterSidebar from '../components/FilterSidebar.astro';
+import { withBase } from '../utils/path';
 
 interface Props {
   title: string;
@@ -24,7 +25,7 @@ const { title, hasSidebar = false } = Astro.props;
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles/global.css" />
+    <meta name="app-base" content={import.meta.env.BASE_URL} />
   </head>
   <body class="min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-[#c6ff00] selection:text-black">
     <script is:inline>
@@ -61,7 +62,7 @@ const { title, hasSidebar = false } = Astro.props;
             </button>
 
             <!-- LOGO -->
-            <a href="/" id="header-logo-link" class="flex items-center gap-2.5 group">
+            <a href={withBase('/')} id="header-logo-link" class="flex items-center gap-2.5 group">
               <span class="w-8 h-8 rounded-[2px] bg-black dark:bg-white text-white dark:text-black flex items-center justify-center border-2 border-black dark:border-white shadow-[2px_2px_0px_#000000] shrink-0">
                 <Icon name="catalog" class="w-4 h-4 stroke-[2.5]" />
               </span>
@@ -98,14 +99,14 @@ const { title, hasSidebar = false } = Astro.props;
                 class="custom-dropdown-menu hidden right-0 left-auto min-w-[170px] shadow-[4px_4px_0px_#000000]"
               >
                 <a
-                  href="/"
+                  href={withBase('/')}
                   class="custom-dropdown-item flex items-center justify-between"
                 >
                   <span>Catalog</span>
                   <span class="text-[10px] text-slate-500 font-bold">&rarr;</span>
                 </a>
                 <a
-                  href="/categories"
+                  href={withBase('/categories')}
                   class="custom-dropdown-item flex items-center justify-between"
                 >
                   <span>Categories</span>
@@ -143,14 +144,14 @@ const { title, hasSidebar = false } = Astro.props;
             <!-- DESKTOP NAV (>= sm) -->
             <nav class="hidden sm:flex items-center gap-1 sm:gap-2 text-xs font-bold uppercase tracking-wider">
               <a
-                href="/"
+                href={withBase('/')}
                 id="header-home-link"
                 class="px-2.5 py-1.5 rounded-[2px] text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
               >
                 Catalog
               </a>
               <a
-                href="/categories"
+                href={withBase('/categories')}
                 class="px-2.5 py-1.5 rounded-[2px] text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
               >
                 Categories
@@ -168,7 +169,7 @@ const { title, hasSidebar = false } = Astro.props;
                 <span>GitHub</span>
               </a>
               <a
-                href="/admin"
+                href={withBase('/admin')}
                 id="header-admin-link"
                 class="hidden px-2 py-1 rounded-[2px] bg-[#c6ff00] text-black font-black border-2 border-black shadow-[2px_2px_0px_#000000] hover:bg-black hover:text-[#c6ff00] transition-colors"
                 title="Admin Panel (127.0.0.1)"
@@ -217,8 +218,8 @@ const { title, hasSidebar = false } = Astro.props;
             </span>
           </div>
           <div class="flex items-center gap-4 text-xs font-bold uppercase tracking-wider">
-            <a href="/" class="hover:underline">Catalog</a>
-            <a href="/categories" class="hover:underline">Categories</a>
+            <a href={withBase('/')} class="hover:underline">Catalog</a>
+            <a href={withBase('/categories')} class="hover:underline">Categories</a>
             <a
               href="https://github.com/keeojxexod/AppCatalog"
               target="_blank"
@@ -239,6 +240,6 @@ const { title, hasSidebar = false } = Astro.props;
     </footer>
 
     <!-- CLIENT SCRIPT FOR THEME TOGGLING & MOBILE NAV -->
-    <script is:inline src="/scripts/layout.js"></script>
+    <script is:inline src={withBase('/scripts/layout.js')}></script>
   </body>
 </html>

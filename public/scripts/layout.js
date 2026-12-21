@@ -2,6 +2,10 @@
  * AppCatalog - Global Layout Scripts (Theme Toggle, Mobile Nav, Admin Link)
  */
 (function () {
+  // Site base path (e.g. /AppCatalog) from the app-base meta tag injected by the layout
+  const BASE = (document.querySelector('meta[name="app-base"]')?.content || '/').replace(/\/+$/, '');
+  const withBase = (p) => (p.startsWith('/') ? BASE + p : p);
+  const homePath = BASE + '/';
   function updateThemeUI(isDark) {
     const mobileLabel = document.getElementById('mobile-theme-label');
     if (mobileLabel) {
@@ -107,7 +111,7 @@
     const navigateWithParam = (key, val) => {
       const params = new URLSearchParams();
       if (val) params.set(key, val);
-      window.location.href = `/?${params.toString()}`;
+      window.location.href = withBase(`/?${params.toString()}`);
     };
 
     const searchInput = sidebar.querySelector('#catalog-search-input');

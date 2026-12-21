@@ -2,6 +2,7 @@
 import AppLogo from './AppLogo.astro';
 import Icon from './Icon.astro';
 import { getCategory, normalizeCategoryId } from '../data/categories';
+import { withBase } from '../utils/path';
 
 interface Props {
   slug: string;
@@ -79,7 +80,7 @@ const pricingBadgeClass =
 ---
 
 <a
-  href={`/apps/${slug}`}
+  href={withBase(`/apps/${slug}`)}
   class={`card-interactive ${isResultCard ? 'result-app-card' : ''} p-5 flex flex-col justify-between group text-inherit ${className}`}
   data-title={(title || slug || '').toLowerCase()}
   data-description={(description || '').toLowerCase()}

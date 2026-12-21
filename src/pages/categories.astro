@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import AppLogo from '../components/AppLogo.astro';
 import { getCollection } from 'astro:content';
 import { CATEGORIES, normalizeCategoryId } from '../data/categories';
+import { withBase } from '../utils/path';
 import '../styles/global.css';
 
 const apps = await getCollection('apps');
@@ -29,7 +30,7 @@ const categoriesWithApps = CATEGORIES.map((cat) => {
     <!-- TOP NAVIGATION -->
     <nav class="flex items-center justify-between pb-4 border-b-2 border-black dark:border-slate-700">
       <a
-        href="/"
+        href={withBase('/')}
         id="back-to-catalog-link"
         class="btn-outline text-xs py-2 px-3 flex items-center gap-2"
       >
@@ -70,14 +71,14 @@ const categoriesWithApps = CATEGORIES.map((cat) => {
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {categoriesWithApps.map((cat) => (
         <a
-          href={`/?category=${cat.id}`}
+          href={withBase(`/?category=${cat.id}`)}
           class="card-interactive p-5 flex flex-col justify-between group cursor-pointer text-inherit overflow-hidden"
         >
           <div>
             <!-- Category Illustration Image (Requirement 5) -->
             <div class="w-full h-28 mb-4 border-2 border-black dark:border-slate-400 rounded-[2px] overflow-hidden bg-transparent dark:bg-slate-800/60 shadow-[2px_2px_0px_#000000]">
               <img
-                src={cat.image}
+                src={withBase(cat.image)}
                 alt={`${cat.label} category illustration`}
                 class="w-full h-full object-cover"
                 loading="lazy"

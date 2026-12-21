@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { getCollection } from 'astro:content';
 import { CATEGORIES, normalizeCategoryId } from '../data/categories';
+import { withBase } from '../utils/path';
 
 interface Props {
   drawerOnly?: boolean;
@@ -111,7 +112,7 @@ const asideClasses = drawerOnly
         &bull; Category
       </p>
       <a
-        href="/categories"
+        href={withBase('/categories')}
         class="text-xs font-bold uppercase tracking-wider text-[#2b59ff] dark:text-[#c6ff00] hover:underline"
       >
         All (18) &rarr;

@@ -5,6 +5,7 @@ import AppCard from '../components/AppCard.astro';
 import FilterSidebar from '../components/FilterSidebar.astro';
 import { getCollection } from 'astro:content';
 import { CATEGORIES, getCategoryById, normalizeCategoryId } from '../data/categories';
+import { withBase } from '../utils/path';
 import '../styles/global.css';
 
 const apps = await getCollection('apps');
@@ -135,7 +136,7 @@ function getAppSlug(app: any): string {
               01 &mdash; Top Categories
             </h2>
             <div class="section-divider-line"></div>
-            <a href="/categories" class="text-xs font-bold uppercase tracking-wider text-[#2b59ff] dark:text-[#c6ff00] hover:underline shrink-0">
+            <a href={withBase('/categories')} class="text-xs font-bold uppercase tracking-wider text-[#2b59ff] dark:text-[#c6ff00] hover:underline shrink-0">
               View all 18 &rarr;
             </a>
           </div>
@@ -151,7 +152,7 @@ function getAppSlug(app: any): string {
                   <!-- Category SVG Image (Requirement 5) -->
                   <div class="w-full h-24 mb-3 border-2 border-black dark:border-slate-400 rounded-[2px] overflow-hidden bg-transparent dark:bg-slate-800/60 shadow-[2px_2px_0px_#000000]">
                     <img
-                      src={cat.image}
+                      src={withBase(cat.image)}
                       alt={`${cat.label} category illustration`}
                       class="w-full h-full object-cover"
                       loading="lazy"
@@ -276,7 +277,7 @@ function getAppSlug(app: any): string {
             </div>
             <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
               <a
-                href="/admin"
+                href={withBase('/admin')}
                 class="btn-accent py-2.5 px-5 text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-[2px_2px_0px_#000000]"
               >
                 <span>+ Add First Application</span>
@@ -441,7 +442,7 @@ function getAppSlug(app: any): string {
           <div class="flex items-center justify-center gap-3">
             {apps.length === 0 ? (
               <a
-                href="/admin"
+                href={withBase('/admin')}
                 class="btn py-2 px-4 text-xs uppercase tracking-wider cursor-pointer mx-auto"
               >
                 Open Admin Panel
@@ -461,5 +462,5 @@ function getAppSlug(app: any): string {
     </div>
   </div>
 
-  <script is:inline src="/scripts/catalog.js"></script>
+  <script is:inline src={withBase('/scripts/catalog.js')}></script>
 </Layout>

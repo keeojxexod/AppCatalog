@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
+import { withBase } from '../../utils/path';
 import '../../styles/global.css';
 
 const allApps = await getCollection('apps');
@@ -52,7 +53,7 @@ const ALLOWED_STORAGE = ["Cloud", "Local", "Local-first", "Self-hosted", "Hybrid
 
       <div class="flex items-center gap-3">
         <a
-          href="/"
+          href={withBase('/')}
           class="btn-outline text-xs py-2 px-3 flex items-center gap-1.5"
         >
           <Icon name="arrow-left" class="w-3.5 h-3.5 stroke-[2.5]" />

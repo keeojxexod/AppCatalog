@@ -5,6 +5,7 @@ import AppLogo from '../../components/AppLogo.astro';
 import AppCard from '../../components/AppCard.astro';
 import { getCollection } from 'astro:content';
 import { getCategory, normalizeCategoryId } from '../../data/categories';
+import { withBase } from '../../utils/path';
 import '../../styles/global.css';
 
 export async function getStaticPaths() {
@@ -49,7 +50,7 @@ const pricingLabels: Record<string, string> = {
 
 // Merge captions with screenshots
 const screenshots = app.data.screenshots.map((url, idx) => ({
-  url,
+  url: withBase(url),
   caption: app.data.screenshotCaptions[idx] || `Screenshot ${idx + 1} of ${app.data.title}`,
 }));
 
@@ -133,7 +134,7 @@ const similarApps = (apps || [])
     <!-- NAVIGATION / BREADCRUMBS -->
     <nav class="flex items-center justify-between pb-3 border-b-2 border-black dark:border-slate-700">
       <a
-        href="/"
+        href={withBase('/')}
         id="back-to-catalog-link"
         class="btn-outline text-xs py-2 px-3 flex items-center gap-2"
       >
@@ -144,7 +145,7 @@ const similarApps = (apps || [])
       <div class="flex items-center gap-3">
         <!-- ADMIN EDIT BUTTON (Shown only on 127.0.0.1 / localhost) -->
         <a
-          href={`/admin?slug=${app.slug}`}
+          href={withBase(`/admin?slug=${app.slug}`)}
           id="admin-app-edit-btn"
           class="hidden text-xs py-1.5 px-3 rounded-[2px] bg-[#c6ff00] text-black font-black border-2 border-black shadow-[2px_2px_0px_#000000] hover:bg-black hover:text-[#c6ff00] transition-colors items-center gap-1.5"
           title="Edit this application in Admin Panel"
@@ -183,7 +184,7 @@ const similarApps = (apps || [])
                   const cat = getCategory(catId);
                   return (
                     <a
-                      href={`/?category=${cat.id}`}
+                      href={withBase(`/?category=${cat.id}`)}
                       class="text-xs font-bold px-2 py-0.5 rounded-[2px] bg-[#f4f3ec] dark:bg-slate-800 border-2 border-black dark:border-slate-400 text-black dark:text-white uppercase tracking-wider hover:bg-black hover:text-white transition-colors"
                     >
                       {cat.label}
@@ -393,7 +394,7 @@ const similarApps = (apps || [])
               <div class="flex flex-wrap gap-1.5">
                 {app.data.tags.map((tag) => (
                   <a
-                    href={`/?tag=${encodeURIComponent(tag)}`}
+                    href={withBase(`/?tag=${encodeURIComponent(tag)}`)}
                     class="tag-pill text-xs"
                   >
                     #{tag}
@@ -597,5 +598,5 @@ const similarApps = (apps || [])
   )}
 
   <!-- Detail Page Client Script -->
-  <script is:inline src="/scripts/detail.js"></script>
+  <script is:inline src={withBase('/scripts/detail.js')}></script>
 </Layout>
