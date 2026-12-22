@@ -91,21 +91,61 @@
     const closeBtn = document.getElementById('close-sidebar-btn');
     if (!sidebar) return;
 
+    const scrollLock = window.AppCatalogScrollLock;
+
     const openDrawer = () => {
       sidebar.classList.remove('-translate-x-full', 'invisible', 'pointer-events-none');
       if (backdrop) backdrop.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      if (scrollLock) scrollLock.lock();
     };
 
     const closeDrawer = () => {
       sidebar.classList.add('-translate-x-full', 'invisible', 'pointer-events-none');
       if (backdrop) backdrop.classList.add('hidden');
-      document.body.style.overflow = '';
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      if (scrollLock) scrollLock.unlock();
     };
 
-    mobileMenuBtn.onclick = openDrawer;
+    const toggleDrawer = () => {
+      const isOpen = !sidebar.classList.contains('-translate-x-full');
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        openDrawer();
+      }
+    };
+
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    mobileMenuBtn.onclick = toggleDrawer;
     if (closeBtn) closeBtn.onclick = closeDrawer;
     if (backdrop) backdrop.onclick = closeDrawer;
+
+    // Escape key to close drawer
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const isOpen = !sidebar.classList.contains('-translate-x-full');
+        if (isOpen) {
+          closeDrawer();
+        }
+      }
+    });
+
+    // Force-close drawer on breakpoint change (lg = 1024px)
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const handleBreakpointChange = (e) => {
+      if (e.matches) {
+        const isOpen = !sidebar.classList.contains('-translate-x-full');
+        if (isOpen) {
+          closeDrawer();
+        }
+      }
+    };
+    if (mq.addEventListener) {
+      mq.addEventListener('change', handleBreakpointChange);
+    } else if (mq.addListener) {
+      mq.addListener(handleBreakpointChange);
+    }
 
     // Navigate to catalog only when user actually chooses a filter
     const navigateWithParam = (key, val) => {

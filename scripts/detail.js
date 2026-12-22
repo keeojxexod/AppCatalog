@@ -56,6 +56,7 @@
     if (!items.length) return;
 
     let currentIndex = 0;
+    const scrollLock = window.AppCatalogScrollLock;
     const lightbox = document.getElementById('lightbox');
     const backdrop = document.getElementById('lightbox-backdrop');
     const closeBtn = document.getElementById('lightbox-close');
@@ -113,7 +114,7 @@
       if (lightbox) {
         lightbox.classList.remove('hidden');
         lightbox.classList.add('flex');
-        document.body.style.overflow = 'hidden';
+        if (scrollLock) scrollLock.lock();
       }
     }
 
@@ -121,7 +122,7 @@
       if (lightbox) {
         lightbox.classList.add('hidden');
         lightbox.classList.remove('flex');
-        document.body.style.overflow = '';
+        if (scrollLock) scrollLock.unlock();
       }
     }
 

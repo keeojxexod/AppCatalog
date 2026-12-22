@@ -754,12 +754,15 @@
       });
     }
 
+    const scrollLock = window.AppCatalogScrollLock;
+
     function openSidebar() {
       if (catalogSidebar) {
         catalogSidebar.classList.remove('-translate-x-full', 'invisible', 'pointer-events-none');
       }
       if (sidebarBackdrop) sidebarBackdrop.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      if (scrollLock) scrollLock.lock();
     }
 
     function closeSidebar() {
@@ -767,12 +770,52 @@
         catalogSidebar.classList.add('-translate-x-full', 'invisible', 'pointer-events-none');
       }
       if (sidebarBackdrop) sidebarBackdrop.classList.add('hidden');
-      document.body.style.overflow = '';
+      if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      if (scrollLock) scrollLock.unlock();
     }
 
-    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openSidebar);
+    function toggleSidebar() {
+      const isOpen = catalogSidebar && !catalogSidebar.classList.contains('-translate-x-full');
+      if (isOpen) {
+        closeSidebar();
+      } else {
+        openSidebar();
+      }
+    }
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn.addEventListener('click', toggleSidebar);
+    }
     if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
     if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeSidebar);
+
+    // Escape key to close drawer
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const isOpen = catalogSidebar && !catalogSidebar.classList.contains('-translate-x-full');
+        if (isOpen) {
+          closeSidebar();
+        }
+      }
+    });
+
+    // Force-close drawer on breakpoint change (lg = 1024px)
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const handleBreakpointChange = (e) => {
+      if (e.matches) {
+        // Switched to desktop: force-close drawer if open
+        const isOpen = catalogSidebar && !catalogSidebar.classList.contains('-translate-x-full');
+        if (isOpen) {
+          closeSidebar();
+        }
+      }
+    };
+    if (mq.addEventListener) {
+      mq.addEventListener('change', handleBreakpointChange);
+    } else if (mq.addListener) {
+      mq.addListener(handleBreakpointChange);
+    }
 
     const shouldOpenFilters = new URLSearchParams(window.location.search).get('openFilters') === '1';
 
