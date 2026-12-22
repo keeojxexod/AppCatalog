@@ -151,7 +151,7 @@
     const navigateWithParam = (key, val) => {
       const params = new URLSearchParams();
       if (val) params.set(key, val);
-      window.location.href = withBase(`/?${params.toString()}`);
+      window.location.href = withBase(`/catalog/?${params.toString()}`);
     };
 
     const searchInput = sidebar.querySelector('#catalog-search-input');

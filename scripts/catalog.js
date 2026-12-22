@@ -329,7 +329,8 @@
     function applyFilters() {
       const anyActive = isAnyFilterActive();
 
-      if (anyActive) {
+      const isStandaloneCatalog = !homeView && Boolean(resultsView);
+      if (anyActive || isStandaloneCatalog) {
         if (homeView) homeView.classList.add('hidden');
         if (resultsView) resultsView.classList.remove('hidden');
       } else {
