@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Disallow admin panel
+Disallow: /AppCatalog/admin/
+
+# Sitemap
+Sitemap: https://keeojxexod.github.io/AppCatalog/sitemap-index.xml
