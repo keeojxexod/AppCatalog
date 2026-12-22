@@ -2,22 +2,26 @@
  * AppCatalog - Application Detail Page Scripts (Lightbox Gallery, Back Link & Admin Shortcuts)
  */
 (function () {
+  // Site base path (e.g. /AppCatalog) from the app-base meta tag injected by the layout
+  const BASE = (document.querySelector('meta[name="app-base"]')?.content || '/').replace(/\/+$/, '');
+  const withBase = (p) => (p.startsWith('/') ? BASE + p : p);
+  const homePath = BASE + '/';
   function initDetailPage() {
     // 1. Preserve search query for back-to-catalog link
     const backBtn = document.getElementById('back-to-catalog-link');
     if (backBtn) {
       const currentSearch = window.location.search;
       if (currentSearch) {
-        backBtn.href = '/' + currentSearch;
+        backBtn.href = withBase('/' + currentSearch);
       }
       backBtn.onclick = function (e) {
         if (currentSearch) {
           e.preventDefault();
-          window.location.href = '/' + currentSearch;
+          window.location.href = withBase('/' + currentSearch);
         } else if (document.referrer && document.referrer.includes(window.location.origin)) {
           try {
             const refUrl = new URL(document.referrer);
-            if (refUrl.pathname === '/' && refUrl.search) {
+            if ((refUrl.pathname === homePath || refUrl.pathname === '/') && refUrl.search) {
               e.preventDefault();
               window.location.href = refUrl.pathname + refUrl.search;
             }

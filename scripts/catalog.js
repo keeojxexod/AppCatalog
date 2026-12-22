@@ -3,6 +3,10 @@
  * Self-contained, zero-dependency client script.
  */
 (function () {
+  // Site base path (e.g. /AppCatalog) from the app-base meta tag injected by the layout
+  const BASE = (document.querySelector('meta[name="app-base"]')?.content || '/').replace(/\/+$/, '');
+  const withBase = (p) => (p.startsWith('/') ? BASE + p : p);
+  const homePath = BASE + '/';
   const CATEGORY_MAP = {
     'tasks': 'Tasks',
     'projects': 'Projects',
@@ -732,7 +736,7 @@
 
     if (headerLogoLink) {
       headerLogoLink.addEventListener('click', (e) => {
-        if (window.location.pathname === '/') {
+        if (window.location.pathname === homePath || window.location.pathname === '/') {
           e.preventDefault();
           resetAllFilters();
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -742,7 +746,7 @@
 
     if (headerHomeLink) {
       headerHomeLink.addEventListener('click', (e) => {
-        if (window.location.pathname === '/') {
+        if (window.location.pathname === homePath || window.location.pathname === '/') {
           e.preventDefault();
           resetAllFilters();
           window.scrollTo({ top: 0, behavior: 'smooth' });
