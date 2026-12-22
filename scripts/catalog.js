@@ -473,7 +473,7 @@
         btn.type = 'button';
         const isActive = state.selectedTags.has(tag);
         btn.className = `tag-pill text-xs cursor-pointer flex items-center gap-1.5 ${isActive ? 'active' : ''}`;
-        btn.innerHTML = `<span>#${tag}</span><span class="opacity-60 text-[10px]">${count}</span>`;
+        btn.innerHTML = `<span>#${tag}</span><span class="opacity-60 text-xs">${count}</span>`;
         btn.addEventListener('click', () => {
           if (state.selectedTags.has(tag)) {
             state.selectedTags.delete(tag);
@@ -609,7 +609,7 @@
       if (!activeFilterChipsList) return;
       const chip = document.createElement('span');
       chip.className =
-        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-black text-white dark:bg-slate-800 dark:text-slate-100 text-xs font-bold border-2 border-black dark:border-slate-400 shadow-[2px_2px_0px_#000000] select-none';
+        'active-filter-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-black text-white dark:bg-slate-800 dark:text-slate-100 text-xs font-bold border-2 border-black dark:border-slate-400 shadow-[2px_2px_0px_#000000] select-none';
       chip.innerHTML = `<span>${label}</span><button type="button" class="cursor-pointer hover:text-[#c6ff00] font-black text-sm leading-none ml-0.5" aria-label="Remove filter">&times;</button>`;
       const btn = chip.querySelector('button');
       if (btn) btn.addEventListener('click', onRemove);
